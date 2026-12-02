@@ -12,7 +12,7 @@ import {
   type SwipeItem,
   type SwipeMode,
 } from '@conbert/schemas';
-import { apiGet, apiPost } from '@/lib/api';
+import { apiBlob, apiGet, apiPost } from '@/lib/api';
 
 export const MEDIA_STATUS_KEY = ['media-status'] as const;
 
@@ -92,4 +92,34 @@ export type { ReorganizePlan, SwipeItem };
 /** The card's file, straight from the storage location (the browser caches it). */
 export function cardUrl(item: SwipeItem): string {
   return `/api/targets/${item.targetId}/file?path=${encodeURIComponent(item.path)}`;
+}
+
+/** The same original file, but to save it (no preview size limit, original name). */
+export function downloadUrl(item: SwipeItem): string {
+  return `${cardUrl(item)}&download=1`;
+}
+
+/**
+ * Above this the file goes straight to the browser's download manager (no copy
+ * in memory – phones run out of it); smaller files are fetched first so a
+ * failure shows a proper error instead of a broken download.
+ */
+export const DIRECT_DOWNLOAD_BYTES = 150 * 1024 * 1024;
+
+/** Saves the card's original file on the device, under its original name. */
+export async function downloadItem(item: SwipeItem): Promise<void> {
+  const link = document.createElement('a');
+  link.download = item.name;
+  if (item.size > DIRECT_DOWNLOAD_BYTES) {
+    link.href = downloadUrl(item);
+    link.click();
+    return;
+  }
+  const url = URL.createObjectURL(await apiBlob(downloadUrl(item)));
+  link.href = url;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  // Give the browser a moment to start the download before freeing it.
+  setTimeout(() => URL.revokeObjectURL(url), 60_000);
 }

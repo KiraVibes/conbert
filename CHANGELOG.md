@@ -4,6 +4,15 @@ All notable changes to Conbert. Versions follow [Semantic Versioning](https://se
 the Docker image tags match them (`0.1.0`, `0.1`, `latest`, and `-full` for the
 full edition).
 
+## [Unreleased]
+
+### Added
+
+- **Swipe: download the current picture or video.** A download button next to
+  the decision buttons (also in the full-screen view) and the `D` key save the
+  file you are looking at on your device – original quality, original file
+  name. It doesn't count as a decision; the card stays.
+
 ## [0.1.3] – 2026-11-28
 
 ### Fixed

@@ -37,7 +37,11 @@ import { contentDisposition } from './jobs';
 
 const idParams = z.object({ id: z.string().uuid() });
 const browseQuery = z.object({ path: z.string().max(1024).optional() });
-const fileQuery = z.object({ path: z.string().min(1).max(1024) });
+const fileQuery = z.object({
+  path: z.string().min(1).max(1024),
+  /** "1": save it (original name, no preview size limit) instead of showing it. */
+  download: z.enum(['0', '1']).optional(),
+});
 /** Files bigger than this are not fetched just to look at them. */
 const PREVIEW_MAX_BYTES = 300 * 1024 * 1024;
 
@@ -238,8 +242,9 @@ export function registerTargetRoutes(app: FastifyInstance, ctx: AppContext): voi
   });
 
   /**
-   * One file of a location, only to look at it (preview while choosing what to
-   * open). Nothing is kept: the temporary copy is deleted once it was sent.
+   * One file of a location, to look at it (preview while choosing what to open,
+   * Swipe cards) or – with `download=1` – to save the original on the device.
+   * Nothing is kept: the temporary copy is deleted once it was sent.
    */
   app.get('/api/targets/:id/file', async (request, reply) => {
     const user = currentUser(request);
@@ -247,13 +252,15 @@ export function registerTargetRoutes(app: FastifyInstance, ctx: AppContext): voi
     const record = getOwnTarget(ctx, user.id, id);
     if (!record.asSource) throw new HttpError(422, 'STORAGE_NOT_SOURCE', record.name);
     const target = resolveRecord(ctx, record);
-    const file = relativePath(fileQuery.parse(request.query).path);
+    const query = fileQuery.parse(request.query);
+    const download = query.download === '1';
+    const file = relativePath(query.path);
     await assertInsideRoot(target, file);
     const connection = connect(ctx, target);
     const entry = await storageCall(() => connection.stat(file));
     if (!entry) throw new HttpError(404, 'STORAGE_NOT_FOUND', file);
     if (entry.isDir) throw new HttpError(422, 'STORAGE_IS_FOLDER', file);
-    if (entry.size > Math.min(PREVIEW_MAX_BYTES, ctx.config.maxUploadBytes)) {
+    if (!download && entry.size > Math.min(PREVIEW_MAX_BYTES, ctx.config.maxUploadBytes)) {
       throw new HttpError(413, 'STORAGE_PREVIEW_TOO_LARGE', String(entry.size));
     }
     // A file of its own (UUID name) – never the tmp folder itself.
@@ -275,6 +282,7 @@ export function registerTargetRoutes(app: FastifyInstance, ctx: AppContext): voi
       )
       .header('Content-Length', String(entry.size))
       .header('Cache-Control', 'private, no-store');
+    if (download) reply.header('Content-Disposition', contentDisposition(path.posix.basename(file)));
     return reply.send(stream);
   });
 

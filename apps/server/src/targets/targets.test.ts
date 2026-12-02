@@ -284,6 +284,24 @@ describe('storage API', () => {
     expect((await api('GET', '/api/targets', undefined, bert)).json()).toEqual({ targets: [] });
     expect((await api('GET', `/api/targets/${id}/browse`, undefined, bert)).statusCode).toBe(404);
     expect((await api('DELETE', `/api/targets/${id}`, undefined, bert)).statusCode).toBe(404);
+    // Saving a file (Swipe's download button) is just as private.
+    const theirs = await api('GET', `/api/targets/${id}/file?path=a.jpg&download=1`, undefined, bert);
+    expect(theirs.statusCode).toBe(404);
+    expect(theirs.headers['content-disposition']).toBeUndefined();
+  });
+
+  it('never downloads a file from outside the location', async () => {
+    const id = (await api('POST', '/api/targets', sftpTarget())).json<{
+      target: StorageTargetDto;
+    }>().target.id;
+    for (const bad of ['..', '../geheim.jpg', 'Ordner/../../geheim.jpg']) {
+      const res = await api(
+        'GET',
+        `/api/targets/${id}/file?path=${encodeURIComponent(bad)}&download=1`,
+      );
+      expect(res.statusCode, bad).toBe(400);
+      expect(res.json<{ error: { code: string } }>().error.code).toBe('STORAGE_PATH_INVALID');
+    }
   });
 
   it('allows one default location', async () => {
@@ -347,6 +365,14 @@ async function roundTrip(target: SaveTargetRequest) {
   const preview = await api('GET', `/api/targets/${id}/file?path=Ablage/Notiz.txt`);
   expect(preview.statusCode, preview.body).toBe(200);
   expect(preview.rawPayload.equals(content)).toBe(true);
+  expect(preview.headers['content-disposition']).toBeUndefined();
+  // Saving it (Swipe's download button): the original bytes under the original name.
+  const saved = await api('GET', `/api/targets/${id}/file?path=Ablage/Notiz.txt&download=1`);
+  expect(saved.statusCode, saved.body).toBe(200);
+  expect(saved.rawPayload.equals(content)).toBe(true);
+  expect(saved.headers['content-disposition']).toBe(
+    `attachment; filename="Notiz.txt"; filename*=UTF-8''Notiz.txt`,
+  );
   await new Promise((r) => setTimeout(r, 50));
   expect(readdirSync(path.join(dataDir, 'tmp')).filter((n) => n.startsWith('preview-'))).toEqual(
     [],

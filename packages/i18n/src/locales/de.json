@@ -7494,7 +7494,7 @@
   "swipe": {
     "title": "Swipen",
     "intro": "Sortiere deine Downloads wie bei Tinder: links löschen, rechts behalten, nach oben in die Favoriten.",
-    "help": "Conbert zeigt dir zufällige Bilder, GIFs und Videos von deinem Standard-Speicherort. Wisch eine Karte nach links, um sie zu löschen – Conbert merkt sich, dass es sie gab, und lädt sie nie wieder herunter, auch nicht durch Abos. Nach rechts behältst du sie; sie kommt dann nicht noch einmal. Nach oben wandert sie in den Ordner „Favoriten“, mit derselben Ordnerstruktur (aus Instagram/KawaiiQueen/ wird Favoriten/Instagram/KawaiiQueen/). Im Favoriten-Modus holt dich links eine Karte zurück in den normalen Ordner, oben macht sie zur Premium-Karte mit goldenem Rahmen. Statt zu wischen gehen auch die Knöpfe oder die Pfeiltasten. Die letzten 5 Entscheidungen kannst du zurücknehmen – gelöscht oder verschoben wird erst danach. Tipp auf ein Bild oder Video (oder drück F), um es im Vollbild anzusehen und hineinzuzoomen. Auch dort wischst du weiter wie auf den Karten, danach kommt gleich das nächste Bild. Halte X gedrückt (oder Umschalt+←), um alle Bilder und Videos eines Beitrags (z. B. Pixiv, X, Instagram) auf einmal zu löschen. Hast du Dateien von Hand gelöscht, verschwinden sie nach dem nächsten „Abgleichen“ aus dem Stapel. Der Favoriten-Modus hört nie auf: Hast du alle Favoriten gesehen, kommen sie neu gemischt noch einmal.",
+    "help": "Conbert zeigt dir zufällige Bilder, GIFs und Videos von deinem Standard-Speicherort. Wisch eine Karte nach links, um sie zu löschen – Conbert merkt sich, dass es sie gab, und lädt sie nie wieder herunter, auch nicht durch Abos. Nach rechts behältst du sie; sie kommt dann nicht noch einmal. Nach oben wandert sie in den Ordner „Favoriten“, mit derselben Ordnerstruktur (aus Instagram/KawaiiQueen/ wird Favoriten/Instagram/KawaiiQueen/). Im Favoriten-Modus holt dich links eine Karte zurück in den normalen Ordner, oben macht sie zur Premium-Karte mit goldenem Rahmen. Statt zu wischen gehen auch die Knöpfe oder die Pfeiltasten. Die letzten 5 Entscheidungen kannst du zurücknehmen – gelöscht oder verschoben wird erst danach. Tipp auf ein Bild oder Video (oder drück F), um es im Vollbild anzusehen und hineinzuzoomen. Mit dem Pfeil-nach-unten-Knopf (oder der Taste D) lädst du die Datei in Originalqualität und mit ihrem Namen auf dein Gerät herunter – das zählt nicht als Entscheidung. Auch dort wischst du weiter wie auf den Karten, danach kommt gleich das nächste Bild. Halte X gedrückt (oder Umschalt+←), um alle Bilder und Videos eines Beitrags (z. B. Pixiv, X, Instagram) auf einmal zu löschen. Hast du Dateien von Hand gelöscht, verschwinden sie nach dem nächsten „Abgleichen“ aus dem Stapel. Der Favoriten-Modus hört nie auf: Hast du alle Favoriten gesehen, kommen sie neu gemischt noch einmal.",
     "loading": "Lädt …",
     "mode": "Modus",
     "modes": {
@@ -7528,6 +7528,8 @@
       "premium": "Premium machen",
       "deletePost": "Ganzen Beitrag löschen"
     },
+    "download": "Herunterladen: {{name}}",
+    "downloadShort": "Herunterladen",
     "legend": "← löschen · → behalten · ↑ Favorit",
     "legendFavorites": "← zurück in den normalen Ordner · → bleibt Favorit · ↑ Premium",
     "undo_one": "Zurück (1)",

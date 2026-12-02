@@ -42,17 +42,21 @@ export function actionFor(mode: SwipeMode, direction: SwipeDirection): SwipeActi
   return direction === 'left' ? 'delete' : direction === 'up' ? 'favorite' : 'keep';
 }
 
-/** The key that means a direction (← → ↑), "undo" (Backspace, Ctrl+Z) or full screen (F). */
+/**
+ * The key that means a direction (← → ↑), "undo" (Backspace, Ctrl+Z), full
+ * screen (F) or saving the file on the device (D).
+ */
 export function keyToCommand(event: {
   key: string;
   ctrlKey?: boolean;
   metaKey?: boolean;
-}): SwipeDirection | 'undo' | 'fullscreen' | null {
+}): SwipeDirection | 'undo' | 'fullscreen' | 'download' | null {
   if (event.key === 'ArrowLeft') return 'left';
   if (event.key === 'ArrowRight') return 'right';
   if (event.key === 'ArrowUp') return 'up';
   if (event.key === 'Backspace') return 'undo';
   if (event.key.toLowerCase() === 'f' && !event.ctrlKey && !event.metaKey) return 'fullscreen';
+  if (event.key.toLowerCase() === 'd' && !event.ctrlKey && !event.metaKey) return 'download';
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'z') return 'undo';
   return null;
 }

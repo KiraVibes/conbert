@@ -52,6 +52,8 @@ export interface ViewerSwipe {
   mode: SwipeMode;
   onSwipe: (direction: SwipeDirection) => void;
   onUndo: () => void;
+  /** D: saves the picture on the device. */
+  onDownload: () => void;
   /** Shift+←: the next left swipe deletes the whole Pixiv work. */
   onWholePost: () => void;
   /** X is held / the whole Pixiv work goes. */
@@ -333,6 +335,7 @@ export function FullscreenViewer({
     if ((e.target as HTMLElement).closest('[role="slider"]')) return;
     const command = swipe ? keyToCommand(e) : null;
     if (command === 'undo') swipe?.onUndo();
+    else if (command === 'download') swipe?.onDownload();
     else if (command === 'fullscreen') onClose();
     else if (command) {
       if (command === 'left' && e.shiftKey && swipe?.postId) swipe.onWholePost();

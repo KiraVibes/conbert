@@ -7494,7 +7494,7 @@
   "swipe": {
     "title": "Swipe",
     "intro": "Sort your downloads like on Tinder: left to delete, right to keep, up into your favourites.",
-    "help": "Conbert shows you random pictures, GIFs and videos from your default storage location. Swipe a card left to delete it – Conbert remembers it existed and never downloads it again, not even through subscriptions. Swipe right to keep it; it won't come again. Swipe up and it moves into the “Favoriten” folder with the same folder structure (Instagram/KawaiiQueen/ becomes Favoriten/Instagram/KawaiiQueen/). In favourites mode, left takes a card back to its normal folder and up turns it into a premium card with a golden frame. Instead of swiping you can use the buttons or the arrow keys. You can take back your last 5 decisions – files are only deleted or moved after that. Tap a picture or video (or press F) to see it full screen and zoom in. You can keep swiping there like on the cards; the next picture follows right away. Hold X (or Shift+←) to delete every picture and video of a post (e.g. Pixiv, X, Instagram) at once. Files you deleted by hand leave the pile after the next “Sync”. The favourites mode never ends: once you have seen all favourites, they come again, freshly shuffled.",
+    "help": "Conbert shows you random pictures, GIFs and videos from your default storage location. Swipe a card left to delete it – Conbert remembers it existed and never downloads it again, not even through subscriptions. Swipe right to keep it; it won't come again. Swipe up and it moves into the “Favoriten” folder with the same folder structure (Instagram/KawaiiQueen/ becomes Favoriten/Instagram/KawaiiQueen/). In favourites mode, left takes a card back to its normal folder and up turns it into a premium card with a golden frame. Instead of swiping you can use the buttons or the arrow keys. You can take back your last 5 decisions – files are only deleted or moved after that. Tap a picture or video (or press F) to see it full screen and zoom in. The arrow-down button (or the D key) saves the file on your device in its original quality and with its name – it doesn't count as a decision. You can keep swiping there like on the cards; the next picture follows right away. Hold X (or Shift+←) to delete every picture and video of a post (e.g. Pixiv, X, Instagram) at once. Files you deleted by hand leave the pile after the next “Sync”. The favourites mode never ends: once you have seen all favourites, they come again, freshly shuffled.",
     "loading": "Loading …",
     "mode": "Mode",
     "modes": {
@@ -7528,6 +7528,8 @@
       "premium": "Make premium",
       "deletePost": "Delete the whole post"
     },
+    "download": "Download: {{name}}",
+    "downloadShort": "Download",
     "legend": "← delete · → keep · ↑ favourite",
     "legendFavorites": "← back to the normal folder · → stays a favourite · ↑ premium",
     "undo_one": "Back (1)",

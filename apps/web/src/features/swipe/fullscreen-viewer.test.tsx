@@ -15,6 +15,7 @@ function setup(patch: Partial<ViewerSwipe> = {}) {
     mode: 'normal',
     onSwipe: vi.fn(),
     onUndo: vi.fn(),
+    onDownload: vi.fn(),
     onWholePost: vi.fn(),
     wholePost: null,
     postId: '42',
@@ -59,6 +60,13 @@ describe('swiping in the full-screen view', () => {
     expect(swipe.onSwipe).toHaveBeenLastCalledWith('left');
   });
 
+  it('saves the picture with D, without deciding', () => {
+    const swipe = setup();
+    fireEvent.keyDown(screen.getByTestId('swipe-viewer'), { key: 'd' });
+    expect(swipe.onDownload).toHaveBeenCalledOnce();
+    expect(swipe.onSwipe).not.toHaveBeenCalled();
+  });
+
   it('decides by dragging sideways or up, like on the card', () => {
     const swipe = setup();
     drag(400, 0);
@@ -97,6 +105,7 @@ describe('swiping in the full-screen view', () => {
           mode: 'normal',
           onSwipe: vi.fn(),
           onUndo: vi.fn(),
+          onDownload: vi.fn(),
           onWholePost: vi.fn(),
           wholePost: null,
           postId: null,

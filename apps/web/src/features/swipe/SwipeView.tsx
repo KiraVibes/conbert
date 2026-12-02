@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import {
   CheckIcon,
   CrownIcon,
+  DownloadIcon,
   HeartIcon,
   Loader2Icon,
   RefreshCwIcon,
@@ -38,6 +39,7 @@ import { countDone, doneList } from './tally';
 import {
   MEDIA_STATUS_KEY,
   cardUrl,
+  downloadItem,
   fetchNext,
   flushSwipes,
   sendSwipe,
@@ -217,6 +219,22 @@ export function SwipeView() {
     }
   }, [t]);
 
+  // Saving the current card on the device (its original file and name).
+  const [downloading, setDownloading] = useState(false);
+  const download = useCallback(async () => {
+    const item = deck[0];
+    if (!item || downloading) return;
+    setDownloading(true);
+    try {
+      await downloadItem(item);
+    } catch (error) {
+      const key = errorKey(error);
+      toast.error(t(`${key}.what`), { description: `${t(`${key}.cause`)} ${t(`${key}.action`)}` });
+    } finally {
+      setDownloading(false);
+    }
+  }, [deck, downloading, t]);
+
   const finish = async () => {
     try {
       const state = await flushSwipes();
@@ -240,6 +258,7 @@ export function SwipeView() {
       if (!command) return;
       e.preventDefault();
       if (command === 'undo') void undo();
+      else if (command === 'download') void download();
       else if (command === 'fullscreen') openTop();
       else if (deck[0]) {
         const isPost = mode === 'normal' && postOf(deck[0].path) !== null;
@@ -249,7 +268,7 @@ export function SwipeView() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [deck, gesture, undo, openTop, mode, armWholePost]);
+  }, [deck, gesture, undo, download, openTop, mode, armWholePost]);
 
   const sync = async () => {
     try {
@@ -379,6 +398,23 @@ export function SwipeView() {
         title={`${t(`swipe.buttons.${actionFor(mode, 'right')}`)} (→)`}
       >
         <RightIcon className="size-6" aria-hidden="true" />
+      </Button>
+      <Button
+        size="icon"
+        variant="outline"
+        className={cn('size-11 rounded-full', dark && 'bg-black/40 text-white')}
+        disabled={!top || downloading}
+        // Never starts a drag of the card or picture behind it.
+        onPointerDown={(e) => e.stopPropagation()}
+        onClick={() => void download()}
+        aria-label={t('swipe.download', { name: top?.name ?? '' })}
+        title={`${t('swipe.downloadShort')} (D)`}
+      >
+        {downloading ? (
+          <Loader2Icon className="animate-spin" aria-hidden="true" />
+        ) : (
+          <DownloadIcon aria-hidden="true" />
+        )}
       </Button>
     </div>
   );
@@ -531,6 +567,7 @@ export function SwipeView() {
           mode,
           onSwipe: decide,
           onUndo: () => void undo(),
+          onDownload: () => void download(),
           onWholePost: armWholePost,
           wholePost: postHold,
           postId: topPost?.id ?? null,

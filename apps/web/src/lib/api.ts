@@ -50,22 +50,37 @@ async function request<S extends z.ZodType>(
   }
   const data: unknown =
     response.status === 204 ? undefined : await response.json().catch(() => undefined);
-  if (!response.ok) {
-    const parsed = apiErrorSchema.safeParse(data);
-    const err: ApiError['error'] | undefined = parsed.success ? parsed.data.error : undefined;
-    if (response.status === 401) unauthorizedListeners.forEach((l) => l());
-    throw new ApiRequestError(
-      response.status,
-      err?.messageKey ?? 'errors.internal',
-      err?.details ?? response.statusText,
-      err?.code,
-    );
-  }
+  if (!response.ok) throw failure(response, data);
   const parsed = schema.safeParse(data);
   if (!parsed.success) {
     throw new ApiRequestError(response.status, 'errors.badResponse', parsed.error.message);
   }
   return parsed.data;
+}
+
+/** The API's error answer as an ApiRequestError (three-part text via `messageKey`). */
+function failure(response: Response, data: unknown): ApiRequestError {
+  const parsed = apiErrorSchema.safeParse(data);
+  const err: ApiError['error'] | undefined = parsed.success ? parsed.data.error : undefined;
+  if (response.status === 401) unauthorizedListeners.forEach((l) => l());
+  return new ApiRequestError(
+    response.status,
+    err?.messageKey ?? 'errors.internal',
+    err?.details ?? response.statusText,
+    err?.code,
+  );
+}
+
+/** Fetches a file from the Conbert API; errors as ApiRequestError like the JSON calls. */
+export async function apiBlob(path: string): Promise<Blob> {
+  let response: Response;
+  try {
+    response = await fetch(path, { credentials: 'same-origin' });
+  } catch (error) {
+    throw new ApiRequestError(0, 'errors.network', String(error));
+  }
+  if (!response.ok) throw failure(response, await response.json().catch(() => undefined));
+  return response.blob();
 }
 
 /** Fetches JSON from the Conbert API and validates it against a Zod schema. */

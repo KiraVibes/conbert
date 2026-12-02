@@ -37,6 +37,10 @@ describe('swipe gestures', () => {
     expect(keyToCommand({ key: 'f' })).toBe('fullscreen');
     expect(keyToCommand({ key: 'F' })).toBe('fullscreen');
     expect(keyToCommand({ key: 'f', ctrlKey: true })).toBeNull();
+    expect(keyToCommand({ key: 'd' })).toBe('download');
+    expect(keyToCommand({ key: 'D' })).toBe('download');
+    expect(keyToCommand({ key: 'd', ctrlKey: true })).toBeNull();
+    expect(keyToCommand({ key: 'd', metaKey: true })).toBeNull();
   });
 
   it('opens full screen only on a tap, not a drag', () => {
