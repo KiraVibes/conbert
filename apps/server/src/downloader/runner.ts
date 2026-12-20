@@ -300,6 +300,12 @@ export function galleryDlArgs(
     ...(options.recordOnly ? ['--no-download'] : []),
     // Newest first: three known items in a row mean everything after is known too.
     ...(options.stopAtKnown && !options.recordOnly ? ['--abort', '3'] : []),
+    // Instagram lists pinned posts (and pinned reels) first: they are old and
+    // known, and three of their files would end the check before the first
+    // new post is reached. Skipped pinned files don't count towards --abort.
+    ...(options.stopAtKnown && !options.recordOnly && instagram
+      ? ['-o', 'skip-filter=not pinned']
+      : []),
     '--',
     url,
   ];

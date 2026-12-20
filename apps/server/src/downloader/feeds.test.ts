@@ -84,6 +84,10 @@ describe('subscription rules', () => {
     expect(gd).toEqual(
       expect.arrayContaining(['--download-archive', '/data/feeds/a.txt', '--abort', '3']),
     );
+    // Pinned posts come first on Instagram and must not end the check early.
+    expect(gd).toEqual(expect.arrayContaining(['-o', 'skip-filter=not pinned']));
+    const reddit = galleryDlArgs('https://reddit.com/u/x', 'reddit', '/tmp/d', archive, null);
+    expect(reddit).not.toContain('skip-filter=not pinned');
     const gdRecord = galleryDlArgs(
       'https://instagram.com/x',
       'instagram',
