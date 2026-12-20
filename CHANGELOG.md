@@ -4,6 +4,17 @@ All notable changes to Conbert. Versions follow [Semantic Versioning](https://se
 the Docker image tags match them (`0.1.0`, `0.1`, `latest`, and `-full` for the
 full edition).
 
+## [0.1.5] – 2026-12-21
+
+### Fixed
+
+- **Instagram subscriptions load new posts again.** Instagram shows pinned
+  posts and reels first. They are old and already known, and a check stopped
+  after three known files – before it reached the first new post. Pinned
+  posts no longer end a check early. Existing subscriptions pick up
+  everything that came out since their last check, without being set up
+  again.
+
 ## [0.1.4] – 2026-12-02
 
 ### Added
